@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animais para Adoção - Petcia</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin-bottom: 5px;
+    }
+    .subtitulo {
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .filtros {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filtros input, .filtros select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      flex: 1;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .animal-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .img-wrap {
+      position: relative;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .card-body {
+      padding: 15px;
+    }
+    .card-body h3 {
+      margin: 0 0 8px 0;
+    }
+    .card-body p {
+      margin: 4px 0;
+      color: #555;
+      font-size: 14px;
+    }
+    .porte {
+      background: #f0f0f0;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .card-actions button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-detalhes {
+      background: #eee;
+    }
+    .btn-adotar {
+      background: #f97316;
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 1000; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      background-color: rgba(0,0,0,0.5); 
+    }
+    .modal-content {
+      background-color: #fefefe;
+      margin: 5% auto; 
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%; 
+      max-width: 500px;
+      position: relative;
+    }
+    .close-btn {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close-btn:hover {
+      color: #000;
+    }
+
+    /* Cartão de Vacinação */
+    .vacina-card {
+      margin-top: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 15px;
+      background: #f9f9f9;
+    }
+    .vacina-card h3 {
+      margin-top: 0;
+      color: #d97706;
+    }
+    .vacina-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed #ccc;
+    }
+    .vacina-item:last-child {
+      border-bottom: none;
+    }
+    .status-ok {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Animais para Adoção</h1>
+    <p class="subtitulo">Encontre seu novo melhor amigo</p>
+
+    <div class="filtros">
+      <input type="text" id="busca" placeholder="Buscar por nome ou raça...">
+      <select id="filtroEspecie">
+        <option value="">Todas as espécies</option>
+        <option value="Cachorro">Cachorro</option>
+        <option value="Gato">Gato</option>
+      </select>
+      <select id="filtroStatus">
+        <option value="">Todos os status</option>
+        <option value="Disponível">Disponível</option>
+      </select>
+    </div>
+
+    <p id="contador"></p>
+    <div class="grid" id="animais-container">
+      <!-- Os cards entram aqui via JS -->
+    </div>
+  </div>
+
+  <!-- Modal de Detalhes do Animal -->
+  <div id="animalModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <div id="modal-body">
+        <!-- O conteúdo vai entrar aqui via JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const animais = [
+      {
+        id: 1,
+        nome: 'Thor',
+        raca: 'Golden Retriever',
+        especie: 'Cachorro',
+        idade: '3 anos',
+        sexo: 'Macho',
+        porte: 'Porte Grande',
+        img: 'img/golden.jpg',
+        status: 'Disponível',
+        descricao: 'Dócil, brincalhão e ótimo com crianças. Adora passear.',
+        vacinas: [
+          { nome: 'V10', data: '12/03/2026', status: 'Em dia' },
+          { nome: 'Antirrábica', data: '12/03/2026', status: 'Em dia' },
+          { nome: 'Vermífugo', data: '01/05/2026', status: 'Em dia' }
+        ]
+      },
+      {
+        id: 2,
+        nome: 'Luna',
+        raca: 'Siamês',
+        especie: 'Gato',
+        idade: '2 anos e 6 meses',
+        sexo: 'Fêmea',
+        porte: 'Porte Pequeno',
+        img: 'img/siames.jpg',
+        status: 'Disponível',
+        descricao: 'Calma e muito carinhosa. Gosta de ficar no colo.',
+        vacinas: [
+          { nome: 'V3 Felina', data: '20/02/2026', status: 'Em dia' },
+          { nome: 'Antirrábica', data: '20/02/2026', status: 'Em dia' },
+          { nome: 'Vermífugo', data: '20/02/2026', status: 'Em dia' }
+        ]
+      },
+      {
+        id: 3,
+        nome: 'Max',
+        raca: 'Labrador',
+        especie: 'Cachorro',
+        idade: '1 ano e 8 meses',
+        sexo: 'Macho',
+        porte: 'Porte Grande',
+        img: 'img/labrador.jpg',
+        status: 'Disponível',
+        descricao: 'Energético e inteligente. Aprende comandos muito rápido.',
+        vacinas: [
+          { nome: 'V10', data: '05/01/2026', status: 'Em dia' },
+          { nome: 'Antirrábica', data: '05/01/2026', status: 'Em dia' },
+          { nome: 'Vermífugo', data: '10/06/2026', status: 'Em dia' }
+        ]
+      }
+    ];
+
+    const container = document.getElementById('animais-container');
+    const modal = document.getElementById('animalModal');
+    const modalBody = document.getElementById('modal-body');
+    const closeBtn = document.querySelector('.close-btn');
+    const busca = document.getElementById('busca');
+    const filtroEspecie = document.getElementById('filtroEspecie');
+    const filtroStatus = document.getElementById('filtroStatus');
+    const contador = document.getElementById('contador');
+
+    function renderAnimais(lista) {
+      contador.textContent = `${lista.length} animal(is) encontrado(s)`;
+      container.innerHTML = '';
+      lista.forEach(animal => {
+        const card = `
+          <div class="animal-card">
+            <div class="img-wrap">
+              <img src="${animal.img}" alt="${animal.nome}">
+              <span class="badge">${animal.status}</span>
+            </div>
+            <div class="card-body">
+              <h3>${animal.nome}</h3>
+              <p>🐾 ${animal.raca} • ${animal.especie}</p>
+              <p>🕒 ${animal.idade} • ${animal.sexo === 'Macho' ? '♂️' : '♀️'} ${animal.sexo}</p>
+              <p class="porte">${animal.porte}</p>
+              <div class="card-actions">
+                <button class="btn-detalhes" onclick="abrirModal(${animal.id})">Ver detalhes</button>
+                <button class="btn-adotar">❤️ Adotar</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.innerHTML += card;
+      });
+    }
+
+    function abrirModal(id) {
+      const animal = animais.find(a => a.id === id);
+      if (!animal) return;
+
+      const vacinasHtml = animal.vacinas.map(v => `
+        <div class="vacina-item">
+          <span><strong>${v.nome}</strong> - ${v.data}</span>
+          <span class="status-ok">${v.status}</span>
+        </div>
+      `).join('');
+
+      modalBody.innerHTML = `
+        <div style="display:flex; gap:15px; align-items:center; margin-bottom:15px;">
+          <img src="${animal.img}" alt="${animal.nome}" style="width:100px; height:100px; border-radius:8px; object-fit:cover;">
+          <div>
+            <h2 style="margin:0;">${animal.nome}</h2>
+            <p style="margin:4px 0;">${animal.raca} • ${animal.idade} • ${animal.sexo}</p>
+          </div>
+        </div>
+        <p>${animal.descricao}</p>
+        
+        <div class="vacina-card">
+          <h3>💉 Cartão de Vacinação</h3>
+          ${vacinasHtml}
+        </div>
+      `;
+      
+      modal.style.display = 'block';
+    }
+
+    closeBtn.onclick = () => modal.style.display = 'none';
+    window.onclick = (event) => {
+      if (event.target == modal) modal.style.display = 'none';
+    }
+
+    function filtrar() {
+      const termo = busca.value.toLowerCase();
+      const especie = filtroEspecie.value;
+      const status = filtroStatus.value;
+
+      const filtrados = animais.filter(a => {
+        return (a.nome.toLowerCase().includes(termo) || a.raca.toLowerCase().includes(termo)) &&
+               (especie === '' || a.especie === especie) &&
+               (status === '' || a.status === status);
+      });
+      renderAnimais(filtrados);
+    }
+
+    busca.oninput = filtrar;
+    filtroEspecie.onchange = filtrar;
+    filtroStatus.onchange = filtrar;
+
+    // Renderiza na carga
+    renderAnimais(animais);
+  </script>
+</body>
+</html>

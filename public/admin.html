@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Administrativo - PETCIA</title>
+<style>
+  :root {
+    --primary: #ff7a45; --bg: #f5f5f7; --card: #fff; --text: #333;
+    --muted: #888; --border: #e5e5e5;
+  }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  .subtitle { color: var(--muted); margin-bottom: 24px; }
+
+  /* Abas */
+  .tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+  .tab-btn {
+    padding: 12px 20px; background: none; border: none; cursor: pointer;
+    font-size: 15px; color: var(--muted); border-bottom: 3px solid transparent;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 600; }
+  
+  /* Conteúdo das abas */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Cards Estatísticas */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .stat-card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  .stat-card .icon { font-size: 28px; margin-bottom: 8px; }
+  .stat-card .num { font-size: 32px; font-weight: 700; }
+  .stat-card .label { color: var(--muted); font-size: 14px; }
+
+  /* Tabela */
+  table { width: 100%; background: var(--card); border-radius: 12px; overflow: hidden; border-collapse: collapse; }
+  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  th { background: #fafafa; font-weight: 600; }
+  .badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge.disponivel { background: #e6f7e6; color: #2e7d32; }
+  .badge.pendente { background: #fff3cd; color: #856404; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Painel Administrativo</h1>
+    <p class="subtitle">Gerencie animais, usuários e solicitações de adoção</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="estatisticas">📊 Estatísticas</button>
+      <button class="tab-btn" data-tab="animais">🐾 Animais</button>
+      <button class="tab-btn" data-tab="usuarios">👤 Usuários</button>
+      <button class="tab-btn" data-tab="solicitacoes">❤️ Solicitações</button>
+    </div>
+
+    <!-- ABA 1: ESTATISTICAS -->
+    <div id="estatisticas" class="tab-content active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="icon">✓</div>
+          <div class="num">6</div>
+          <div class="label">Disponíveis</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">❤️</div>
+          <div class="num">0</div>
+          <div class="label">Adotados</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">👤</div>
+          <div class="num">12</div>
+          <div class="label">Usuários</div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">📄</div>
+          <div class="num">3</div>
+          <div class="label">Solicitações</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 2: ANIMAIS -->
+    <div id="animais" class="tab-content">
+      <table>
+        <thead><tr><th>Nome</th><th>Espécie</th><th>Idade</th><th>Status</th><th>Ação</th></tr></thead>
+        <tbody>
+          <tr><td>Thor</td><td>Golden Retriever</td><td>3 anos</td><td><span class="badge disponivel">Disponível</span></td><td>Editar</td></tr>
+          <tr><td>Luna</td><td>Siamês</td><td>2 anos</td><td><span class="badge disponivel">Disponível</span></td><td>Editar</td></tr>
+          <tr><td>Max</td><td>Labrador</td><td>1 ano</td><td><span class="badge disponivel">Disponível</span></td><td>Editar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ABA 3: USUÁRIOS -->
+    <div id="usuarios" class="tab-content">
+      <table>
+        <thead><tr><th>Nome</th><th>Email</th><th>Data Cadastro</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Maria Silva</td><td>maria@email.com</td><td>02/09/2026</td><td>Ativo</td></tr>
+          <tr><td>João Santos</td><td>joao@email.com</td><td>01/09/2026</td><td>Ativo</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ABA 4: SOLICITAÇÕES -->
+    <div id="solicitacoes" class="tab-content">
+      <table>
+        <thead><tr><th>Usuário</th><th>Animal</th><th>Data</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Maria Silva</td><td>Thor</td><td>05/09/2026</td><td><span class="badge pendente">Pendente</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+<script>
+  // Lógica pra trocar de aba
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      // remove active de todos
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      
+      // ativa só o clicado
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

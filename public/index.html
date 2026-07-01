@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCia - Início</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background-color: #f7f7f7; color: #4a4a4a; }
+        .navbar { background-color: #ffffff; display: flex; justify-content: space-between; align-items: center; padding: 15px 8%; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+        .brand { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 700; color: #d97736; text-decoration: none; }
+        .nav-menu { display: flex; align-items: center; gap: 20px; list-style: none; }
+        .nav-link { text-decoration: none; color: #718096; font-weight: 500; font-size: 15px; padding: 8px 16px; border-radius: 20px; }
+        .nav-link.active { background-color: #fbd38d; color: #c05621; font-weight: 600; }
+        .hero { text-align: center; padding: 60px 20px; max-width: 800px; margin: 0 auto; }
+        .badge { background: #fef3c7; color: #d97736; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; display: inline-block; margin-bottom: 15px; }
+        .hero h1 { font-size: 42px; color: #2d3748; font-weight: 700; margin-bottom: 15px; }
+        .hero p { color: #718096; font-size: 16px; line-height: 1.6; margin-bottom: 30px; }
+        .btn-cta { background: #d97736; color: white; border: none; padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; text-decoration: none; }
+        .mini-stats { display: flex; justify-content: center; gap: 30px; margin-top: 5px; }
+        .mini-card { background: white; padding: 25px; border-radius: 12px; width: 180px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.01); border: 1px solid #edf2f7; }
+        .mini-card h3 { font-size: 28px; color: #2d3748; }
+        .mini-card p { font-size: 13px; color: #718096; margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="brand">🐾 PetCia</a>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="nav-link active">Início</a></li>
+            <li><a href="animais.html" class="nav-link">Animais</a></li>
+            <li><a href="perfil.html" class="nav-link">Meu Perfil</a></li>
+            <li><a href="admin.html" class="nav-link">Painel Admin</a></li>
+        </ul>
+        <div><span style="font-size: 14px; font-weight: 600;" id="userDisplay">Usuário
+
+        </span></div>
+    </nav>
+    
+    <div class="hero">
+        <div class="badge">🐾 Adote, não compre</div>
+        <h1>Encontre seu novo melhor amigo</h1>
+        <p>Na PetCia, conectamos animais que precisam de um lar com famílias cheias de amor. Cada adoção muda duas vidas.</p>
+        <a href="animais.html" class="btn-cta">🔍 Ver animais disponíveis</a>
+    </div>
+
+    <div class="mini-stats">
+        <div class="mini-card"><h3>6</h3><p>Animais disponíveis</p></div>
+        <div class="mini-card"><h3>6</h3><p>Esperando um lar</p></div>
+        <div class="mini-card"><h3>3</h3><p>Espécies</p></div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitação de Adoção - PETCIA</title>
+<style>
+  body { background:#f5f5f7; font-family:'Segoe UI',sans-serif; padding:24px; }
+  .container { max-width: 600px; margin: 40px auto; background:#fff; padding: 32px; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  h1 { margin-top: 0; }
+  .animal-nome { background:#fff3e6; color:#ff7a45; padding:12px; border-radius:8px; margin-bottom:20px; font-weight:600; }
+  label { display:block; margin: 12px 0 6px; font-weight:600; font-size:14px; }
+  input, textarea { width:100%; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:14px; }
+  button { width:100%; padding:14px; background:#ff7a45; color:#fff; border:none; border-radius:8px; font-weight:700; font-size:16px; margin-top:20px; cursor:pointer; }
+  .voltar { display:block; text-align:center; margin-top:12px; color:#666; text-decoration:none; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>Solicitar Adoção</h1>
+    <div class="animal-nome" id="animalNome">Animal: ...</div>
+    
+    <form onsubmit="enviarAdocao(event)">
+      <label>Nome completo *</label>
+      <input type="text" name="nome" required>
+
+      <label>Telefone *</label>
+      <input type="tel" name="telefone" placeholder="(85) 9xxxx-xxxx" required>
+
+      <label>E-mail *</label>
+      <input type="email" name="email" required>
+
+      <label>Endereço completo *</label>
+      <textarea name="endereco" rows="3" required></textarea>
+
+      <button type="submit">Enviar Solicitação</button>
+    </form>
+    <a href="animais.html" class="voltar">← Voltar para animais</a>
+  </div>
+
+<script>
+  // Pega o nome do animal da URL: adocao.html?animal=Thor
+  const params = new URLSearchParams(window.location.search);
+  const animal = params.get('animal') || 'Não informado';
+  document.getElementById('animalNome').textContent = 'Animal: ' + animal;
+
+  function enviarAdocao(e) {
+    e.preventDefault();
+    const form = e.target;
+    alert(`Solicitação enviada para ${animal}!\n\nNome: ${form.nome.value}\nEm breve entraremos em contato.`);
+    // Aqui depois a gente salva no Supabase
+    window.location.href = 'animais.html';
+  }
+</script>
+</body>
+</html>

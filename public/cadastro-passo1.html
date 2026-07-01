@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCia - Criar Conta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background-color: #f7f7f7; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 450px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; }
+        .logo { color: #d97736; font-size: 32px; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        h2 { font-size: 24px; color: #2d3748; margin-bottom: 5px; }
+        p { color: #718096; font-size: 14px; margin-bottom: 20px; }
+        .progress-bar { width: 100%; height: 4px; background: #e2e8f0; margin-bottom: 25px; border-radius: 2px; position: relative; }
+        .progress-bar::after { content: ""; position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: #d97736; border-radius: 2px; }
+        .form-group { text-align: left; margin-bottom: 15px; }
+        .form-group label { font-size: 14px; font-weight: 600; color: #4a5568; display: block; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; background: #fcfcfc; }
+        .btn-submit { width: 100%; padding: 12px; background: #d97736; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">🐾 PetCia</div>
+        <h2>Crie sua conta</h2>
+        <p>Cadastre-se para encontrar seu novo amigo</p>
+        <div class="progress-bar"></div>
+        <form id="step1Form">
+            <div class="form-group"><label>Nome completo</label><input type="text" id="nome" placeholder="Seu nome completo" required></div>
+            <div class="form-group"><label>E-mail</label><input type="email" id="email" placeholder="seu@email.com" required></div>
+            <div class="form-group"><label>Data de nascimento</label><input type="date" id="dataNascimento" required></div>
+            <div class="form-group"><label>Cidade</label><input type="text" id="cidade" placeholder="Sua cidade" required></div>
+            <div class="form-group"><label>Telefone</label><input type="tel" id="telefone" placeholder="(00) 00000-0000" required></div>
+            <button type="submit" class="btn-submit">Próximo</button>
+        </form>
+    </div>
+    <script>
+        document.getElementById('step1Form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const dadosTemp = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                dataNascimento: document.getElementById('dataNascimento').value,
+                cidade: document.getElementById('cidade').value,
+                telefone: document.getElementById('telefone').value
+            };
+            sessionStorage.setItem('dadosCadastro', JSON.stringify(dadosTemp));
+            window.location.href = 'cadastro-passo2.html';
+        });
+    </script>
+</body>
+</html>

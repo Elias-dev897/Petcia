@@ -1,0 +1,38 @@
+<script>
+    document.getElementById('step2Form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const senha = document.getElementById('senha').value;
+        const confirmar = document.getElementById('confirmarSenha').value;
+
+        if(senha !== confirmar) return alert('As senhas não coincidem!');
+        if(senha.length < 6) return alert('A senha precisa ter no mínimo 6 caracteres');
+
+        const dadosPessoais = JSON.parse(sessionStorage.getItem('dadosCadastro'));
+        
+        if(!dadosPessoais) {
+            alert('Sessão expirada. Volte e preencha o passo 1 novamente.');
+            return window.location.href = 'cadastro-passo1.html';
+        }
+
+        const payloadCompleto = { ...dadosPessoais, senha };
+
+        try {
+            const res = await fetch('http://localhost:3000/api/auth/register', { // <-- CORRIGI AQUI
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payloadCompleto)
+            });
+
+            if(res.ok) {
+                alert('Conta registrada com sucesso!');
+                sessionStorage.removeItem('dadosCadastro'); // limpa os dados
+                window.location.href = 'login.html';
+            } else { 
+                const erro = await res.json();
+                alert(erro.message || 'Erro ao registrar.'); // Mostra o erro real do backend
+            }
+        } catch(err) {
+            alert('Erro de conexão com o servidor. Verifique se o node está rodando na 3000.');
+        }
+    });
+</script>

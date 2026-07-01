@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCia - Recuperar Senha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body { background-color: #f7f7f7; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 450px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; }
+        .logo { color: #d97736; font-size: 32px; font-weight: 700; margin-bottom: 20px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+        .icon { font-size: 30px; margin-bottom: 10px; color: #718096; }
+        h2 { font-size: 24px; color: #2d3748; margin-bottom: 5px; }
+        p { color: #718096; font-size: 14px; margin-bottom: 25px; }
+        .form-group { text-align: left; margin-bottom: 20px; }
+        .form-group label { font-size: 14px; font-weight: 600; color: #4a5568; display: block; margin-bottom: 5px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; outline: none; background: #fcfcfc; }
+        .btn-submit { width: 100%; padding: 12px; background: #d97736; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 16px; cursor: pointer; }
+        .back-link { display: block; margin-top: 20px; font-size: 14px; color: #718096; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="logo">🐾 PetCia</div>
+        <div class="icon">✉️</div>
+        <h2>Recuperar senha</h2>
+        <p>Enviaremos um link para redefinir sua senha</p>
+        <form id="recoverForm">
+            <div class="form-group">
+                <label>Endereço de e-mail</label>
+                <input type="email" placeholder="seu@email.com" required>
+            </div>
+            <button type="submit" class="btn-submit">Enviar link de recuperação</button>
+        </form>
+        <a href="login.html" class="back-link">← Voltar para o login</a>
+    </div>
+    <script>
+        document.getElementById('recoverForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Se o e-mail estiver cadastrado, um link de recuperação será enviado em instantes!');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>
